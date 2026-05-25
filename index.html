@@ -1,0 +1,438 @@
+Copy<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posto Bata - Bengali Indian Restaurant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #d4a574 0%, #8b6914 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header .tagline {
+            font-size: 1.1em;
+            font-style: italic;
+            opacity: 0.95;
+        }
+
+        /* Info Bar */
+        .info-bar {
+            background-color: #fff3cd;
+            border-bottom: 3px solid #d4a574;
+            padding: 15px 20px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .info-bar p {
+            margin: 5px 0;
+            font-size: 0.95em;
+        }
+
+        /* Call to Order Button */
+        .call-button {
+            background-color: #dc3545;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .call-button:hover {
+            background-color: #c82333;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation Tabs */
+        .menu-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-button {
+            background-color: white;
+            border: 2px solid #d4a574;
+            color: #333;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95em;
+            transition: all 0.3s;
+        }
+
+        .tab-button:hover,
+        .tab-button.active {
+            background-color: #d4a574;
+            color: white;
+            border-color: #d4a574;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            display: none;
+        }
+
+        .menu-section.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            color: #8b6914;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #d4a574;
+            padding-bottom: 10px;
+        }
+
+        /* Menu Items Grid */
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .item-name {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #8b6914;
+            margin-bottom: 8px;
+        }
+
+        .item-price {
+            font-size: 1.4em;
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        /* Weekend Specials */
+        .weekend-specials {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffe8a1 100%);
+            border-left: 5px solid #d4a574;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .weekend-specials h3 {
+            color: #8b6914;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+
+        footer h3 {
+            margin-bottom: 15px;
+            color: #d4a574;
+        }
+
+        footer p {
+            margin: 8px 0;
+            font-size: 0.95em;
+        }
+
+        .contact-info {
+            margin: 20px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .menu-items {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-tabs {
+                flex-direction: column;
+            }
+
+            .tab-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>🍽️ Posto Bata</h1>
+        <p class="tagline">Enjoy foods of many taste...</p>
+    </header>
+
+    <!-- Info Bar -->
+    <div class="info-bar">
+        <p>⏰ <strong>Operating Hours:</strong> Friday - Sunday, 10 AM - 6 PM</p>
+        <p>📅 <strong>Important:</strong> Please order at least 24 hours in advance for pickup</p>
+        <button class="call-button">📞 Call to Order - [Phone Number TBD]</button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Menu Navigation -->
+        <div class="menu-tabs">
+            <button class="tab-button active" onclick="showTab('breakfast')">🌅 Breakfast</button>
+            <button class="tab-button" onclick="showTab('lunch')">🍛 Lunch</button>
+            <button class="tab-button" onclick="showTab('dinner')">🌙 Dinner</button>
+            <button class="tab-button" onclick="showTab('rice-bread')">🍚 Rice & Bread</button>
+            <button class="tab-button" onclick="showTab('beverages')">☕ Beverages</button>
+        </div>
+
+        <!-- Weekend Specials -->
+        <div class="weekend-specials">
+            <h3>✨ Weekend Specials</h3>
+            <p>Check back for our exclusive weekend specials and chef's recommendations! Limited availability.</p>
+        </div>
+
+        <!-- BREAKFAST SECTION -->
+        <div id="breakfast" class="menu-section active">
+            <h2 class="section-title">🌅 Breakfast Menu</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-name">Idly Platter (2pc)</div>
+                    <div class="item-price">$4.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Vada Platter (2pc)</div>
+                    <div class="item-price">$4.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Dosa + Idli</div>
+                    <div class="item-price">$6.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Pancakes Delight (4pc with bowl of fruits + scrambled egg)</div>
+                    <div class="item-price">$9.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Bread Omelette (2pc)</div>
+                    <div class="item-price">$1.99</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LUNCH SECTION -->
+        <div id="lunch" class="menu-section">
+            <h2 class="section-title">🍛 Lunch Menu</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-name">Fish Fry (Rohu) (2pc)</div>
+                    <div class="item-price">$9.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Fish Curry</div>
+                    <div class="item-price">$13.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Dal Fry</div>
+                    <div class="item-price">$5.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Paneer Kurma</div>
+                    <div class="item-price">$5.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Mixed Vegetables</div>
+                    <div class="item-price">$5.99</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DINNER SECTION -->
+        <div id="dinner" class="menu-section">
+            <h2 class="section-title">🌙 Dinner Menu</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-name">Fish Fry (Rohu) (2pc)</div>
+                    <div class="item-price">$9.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Fish Curry</div>
+                    <div class="item-price">$13.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Dal Fry</div>
+                    <div class="item-price">$5.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Paneer Kurma</div>
+                    <div class="item-price">$5.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Mixed Vegetables</div>
+                    <div class="item-price">$5.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Fried Rice (Vegetable)</div>
+                    <div class="item-price">$4.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Fried Rice (Paneer)</div>
+                    <div class="item-price">$6.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Fried Rice (Egg)</div>
+                    <div class="item-price">$8.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Pasta Platter (Veg)</div>
+                    <div class="item-price">$5.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Pasta Platter (Chicken)</div>
+                    <div class="item-price">$9.99</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RICE & BREAD SECTION -->
+        <div id="rice-bread" class="menu-section">
+            <h2 class="section-title">🍚 Rice & Bread</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-name">Fried Rice (Vegetable)</div>
+                    <div class="item-price">$4.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Fried Rice (Paneer)</div>
+                    <div class="item-price">$6.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Fried Rice (Egg)</div>
+                    <div class="item-price">$8.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Fried Rice (Chicken)</div>
+                    <div class="item-price">$9.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Handmade Fresh Roti (4pc)</div>
+                    <div class="item-price">$2.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Aloo Paratha (2pc)</div>
+                    <div class="item-price">$3.99</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BEVERAGES SECTION -->
+        <div id="beverages" class="menu-section">
+            <h2 class="section-title">☕ Beverages</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-name">Hot Tea</div>
+                    <div class="item-price">$0.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Nimboo Pani</div>
+                    <div class="item-price">$1.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Jal Jeera</div>
+                    <div class="item-price">$1.99</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <h3>📞 Contact & Order Information</h3>
+        <div class="contact-info">
+            <p><strong>Phone:</strong> [Phone Number TBD]</p>
+            <p><strong>Operating Hours:</strong> Friday - Sunday, 10 AM - 6 PM</p>
+            <p><strong>Address:</strong> [Address TBD]</p>
+        </div>
+        <p style="margin-top: 20px; border-top: 1px solid #555; padding-top: 20px;">
+            ⏰ <strong>Remember:</strong> Please place your order at least 24 hours in advance for pickup.
+        </p>
+        <p style="margin-top: 15px; font-size: 0.85em; opacity: 0.8;">
+            © 2024 Posto Bata. All rights reserved.
+        </p>
+    </footer>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.menu-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
